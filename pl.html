@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="המדריך המעשי ליציאה מתקיעות בחיפוש עבודה. ערכת פעולה לבני 50+, הסבות מקצועיות ומי שמרגיש שהשוק חסום בפניו.">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <title>ערכת פעולה: לשבור את הקיפאון בחיפוש עבודה</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Heebo', sans-serif; }
+        
+        *:focus-visible {
+            outline: 2px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        .checklist-item.active { background-color: #eff6ff; border-color: #2563eb; }
+        
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .bit-bg { background-color: #00d07e; }
+        .paybox-bg { background-color: #0076ff; }
+
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+        .feature-card:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+            transform: translateX(-4px);
+        }
+
+        .premium-gradient {
+            background: linear-gradient(145deg, #1e3a8a 0%, #1e1b4b 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Hero Section -->
+    <header role="banner" class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white pb-20 pt-12 relative overflow-hidden text-right">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full"><path d="M0 100 C 20 0 50 0 100 100 Z" fill="#fff"/></svg>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-block bg-blue-700/50 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-medium mb-6 border border-blue-400/30">
+                🧊 שוברים את הקיפאון בקריירה
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-right md:text-center">
+                מרגישים שהשוק הפנה לכם עורף?
+                <span class="text-amber-400 block mt-2 font-black">בואו נבין למה זה תקוע.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-2xl mx-auto mb-10 font-light">
+                מדריך מעשי לאנשים שנמאס להם לשלוח קו"ח לחור שחור.
+                <br>בלי סיסמאות השראה, בלי וובינרים ארוכים. נטו עבודה.
+            </p>
+            <a href="#diagnosis" class="bg-amber-500 hover:bg-amber-400 text-blue-900 font-bold py-4 px-10 rounded-full shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-1 text-lg inline-flex items-center">
+                התחילו באבחון עצמי (חינם)
+                <i data-lucide="arrow-down" class="mr-2 w-5 h-5" aria-hidden="true"></i>
+            </a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Part 1: Diagnosis -->
+        <section id="diagnosis" class="py-16 px-4 -mt-10">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12 relative z-20 border-t-4 border-amber-500 text-right">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-3 text-slate-900">חלק 1: האבחון המלא</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-center md:text-right">כדי לצאת מהבוץ, חייבים להבין איפה בדיוק הגלגלים מחליקים. סמנו את כל המשפטים שמתארים את המצב שלכם כרגע:</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-blue-900 text-sm uppercase tracking-wider mb-2 border-b border-slate-100 pb-2">מה קורה בפועל?</h3>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">הדממה המוחלטת (Ghosting)</span>
+                                <span class="text-slate-600 text-sm">אני שולח/ת עשרות קורות חיים בשבוע, ואף אחד לא חוזר אליי. אפילו לא "קיבלנו".</span>
+                            </div>
+                        </label>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">התקרה השקופה</span>
+                                <span class="text-slate-600 text-sm">חוזרים אליי לראיון טלפוני נחמד, ואז נעלמים. אני לא מגיע/ה לשלב הבא.</span>
+                            </div>
+                        </label>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">חסם ה"אובר-קוולפייד"</span>
+                                <span class="text-slate-600 text-sm">אומרים לי שאני בכיר מדי, מנוסה מדי או "יקר מדי" לפני שבכלל דיברנו.</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-blue-900 text-sm uppercase tracking-wider mb-2 border-b border-slate-100 pb-2">מה קורה אצלך?</h3>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">מלכודת ה-AI</span>
+                                <span class="text-slate-600 text-sm">אני נעזר ב-ChatGPT לכתיבת הכל. זה נראה מקצועי אבל אין שום תגובה מהצד השני.</span>
+                            </div>
+                        </label>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">היורה לכל הכיוונים</span>
+                                <span class="text-slate-600 text-sm">מרוב ייאוש, אני שולח את אותו קובץ לכל משרה אפשרית. "רק שמישהו יענה".</span>
+                            </div>
+                        </label>
+                        <label class="checklist-item flex items-start gap-4 p-5 border-2 border-slate-100 rounded-xl cursor-pointer transition-all hover:border-blue-200">
+                            <input type="checkbox" class="w-6 h-6 mt-1 rounded border-slate-300 text-blue-600" onchange="toggleCheck(this)">
+                            <div>
+                                <span class="font-bold text-lg block text-slate-800">קיפאון ובלבול</span>
+                                <span class="text-slate-600 text-sm">אני לא שולח כמעט כלום כי אני לא יודע מה לחפש, או מרגיש/ה שהשוק ברח לי.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center bg-amber-50 p-4 rounded-lg text-amber-900 text-sm border border-amber-200 flex items-center justify-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                    <span>סימנתם יותר מ-2 סעיפים? הבעיה היא בשיטת העבודה, לא ביכולות המקצועיות שלכם.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: 6 Asimonim -->
+        <section class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 underline decoration-amber-500 underline-offset-8 text-center">חלק 2: שוברים מיתוסים - 6 האסימונים</h2>
+                    <p class="text-xl text-slate-500 mt-4 text-center">חייבים להבין את חוקי המשחק החדשים ב-2026</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-right">
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">הבוט שלכם שקוף</h3>
+                            <i data-lucide="bot" class="text-red-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">מגייסים מזהים טקסט של AI מקילומטר. כשאתם כותבים "בעל יכולת הובלה סינרגטית" זה נשמע פלסטיק. בים של בוטים, צריך נשמה ואותנטיות.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">שיטת הזיקית</h3>
+                            <i data-lucide="layers" class="text-blue-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">ניסיון למכור "מרצדס" למי שצריך "קורקינט" ייכשל תמיד. אתם חייבים 3 גרסאות קו"ח: לניהול, לביצוע, ולהסבה. המטרה היא להאיר רק את הרלוונטי.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">נטוורקינג מאפס</h3>
+                            <i data-lucide="users" class="text-green-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">אל תחכו לקשרים - צרו אותם. פנו לעובד בלינקדאין והציעו לו להגיש אתכם כדי שהוא יקבל בונוס השמה. הפכו את האינטרס לטובתו.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">מעובד ליועץ</h3>
+                            <i data-lucide="briefcase" class="text-amber-600"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">הפסיקו לבוא לראיון כמי שמבקש משכורת. בואו כמי שמציע פתרון עסקי לכאב של החברה. שאלו "מה האתגר הגדול שלכם?" והציעו פתרון מניסיונכם.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">ניסיון כמשקולת</h3>
+                            <i data-lucide="scale" class="text-purple-600"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">גאווה מקצועית היא אויב בחיפוש עבודה. אל תציגו 30 שנה אם זה משדר "אני יקר ומקובע". צמצמו ונקו את העבר הלא רלוונטי.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4 justify-end">
+                            <h3 class="font-bold text-blue-900 text-lg">הפחד מה"חור" בקו"ח</h3>
+                            <i data-lucide="timer-off" class="text-pink-600"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">ישבתם בבית חצי שנה? אל תתנצלו. "לקחתי זמן כדי לדייק את הצעד הבא" נשמע הרבה יותר טוב מ"לא מצאתי כלום". הסיפור מנצח את העובדות.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Offer Section -->
+        <section id="offer" class="py-20 bg-slate-50">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-slate-200 flex flex-col md:flex-row text-right">
+                    
+                    <!-- Left: Premium Banner -->
+                    <div class="md:w-1/3 premium-gradient p-12 flex flex-col justify-center items-center text-center text-white relative">
+                        <div class="absolute inset-0 opacity-10 pointer-events-none">
+                            <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="1"/></svg>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-[2rem] shadow-2xl mb-8 border border-white/20 backdrop-blur-md">
+                            <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-white font-black text-5xl bg-blue-600 shadow-lg">C</div>
+                        </div>
+                        <h3 class="text-3xl font-black mb-3 tracking-tighter">ערכת חילוץ</h3>
+                        <p class="text-blue-200 text-sm font-bold uppercase tracking-widest">פתרון מקצועי מלא</p>
+                        
+                        <div class="mt-12 w-full pt-10 border-t border-white/10">
+                            <div class="text-6xl font-black text-amber-400 mb-2">59 ₪</div>
+                            <div class="text-xl font-black text-white uppercase tracking-[0.2em] animate-pulse">מחיר השקה!</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Features List Redesign -->
+                    <div class="md:w-2/3 p-10 md:p-14 bg-white">
+                        <div class="flex items-center gap-4 mb-10 justify-start flex-row-reverse">
+                            <h2 class="text-3xl font-black text-slate-900">מה מחכה לכם בפנים?</h2>
+                            <div class="h-1 flex-grow bg-slate-100 rounded-full"></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-5 mb-12">
+                            <!-- Feature 1 -->
+                            <div class="feature-card p-6 rounded-2xl flex items-start gap-5 flex-row-reverse text-right">
+                                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                    <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-slate-900 text-lg mb-1">3 תבניות פרימיום</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">קבצי Word ערוכים: דגם "הבכיר", "הזיקית" ו"ההסבה" מוכנים לעבודה.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 2 -->
+                            <div class="feature-card p-6 rounded-2xl flex items-start gap-5 flex-row-reverse text-right">
+                                <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                    <i data-lucide="message-square-quote" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-slate-900 text-lg mb-1">בנק תשובות לשאלות קשות</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">5 תרחישי תשובה מדויקים לשאלת ה-"למה עזבת?" שתסגור לכם פינה.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 3 -->
+                            <div class="feature-card p-6 rounded-2xl flex items-start gap-5 flex-row-reverse text-right">
+                                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                    <i data-lucide="send" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-slate-900 text-lg mb-1">ארסנל הודעות וסקריפטים</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">נוסחים ללינקדאין, מיילים פותחים וסקריפט פולו-אפ אחרי ראיון.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 4 -->
+                            <div class="feature-card p-6 rounded-2xl flex items-start gap-5 flex-row-reverse text-right">
+                                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                    <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-slate-900 text-lg mb-1">ניהול שגרה ומעקב</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">לו"ז יומי מומלץ וטבלת אקסל חכמה למעקב אחר משרות ששלחתם.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 5 (AI) -->
+                            <div class="feature-card p-6 rounded-2xl flex items-start gap-5 flex-row-reverse text-right border-indigo-100 bg-indigo-50/30">
+                                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                    <i data-lucide="bot" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-indigo-900 text-lg mb-1">בונוס: ספריית פרומפטים AI</h4>
+                                    <p class="text-indigo-700/70 text-sm leading-relaxed font-medium">5 פקודות מקצועיות ל-ChatGPT שיעשו לכם סימולציות ראיון.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="openPayment('Bit')" class="bit-bg hover:brightness-110 text-white font-black py-5 px-4 rounded-2xl shadow-xl transition-all transform hover:scale-[1.03] flex items-center justify-center gap-3 text-xl">
+                                שלמו ב-Bit
+                                <i data-lucide="smartphone" class="w-6 h-6"></i>
+                            </button>
+                            <button onclick="openPayment('PayBox')" class="paybox-bg hover:brightness-110 text-white font-black py-5 px-4 rounded-2xl shadow-xl transition-all transform hover:scale-[1.03] flex items-center justify-center gap-3 text-xl">
+                                שלמו ב-PayBox
+                                <i data-lucide="box" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                        <p class="text-center text-slate-400 text-xs mt-6 italic font-medium">
+                            * הערכה תישלח אליכם לאחר קבלת צילום מסך של ההעברה ב-WhatsApp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm text-right">
+        <div class="max-w-4xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+            <div class="flex flex-col md:flex-row gap-6 justify-start items-center">
+                <button onclick="openModal('modal-takanon')" class="hover:text-amber-400 underline decoration-amber-500/30">תקנון ותנאי שימוש</button>
+                <button onclick="openModal('modal-privacy')" class="hover:text-amber-400 underline decoration-amber-500/30">מדיניות פרטיות</button>
+                <button onclick="openModal('modal-accessibility')" class="hover:text-amber-400 underline decoration-amber-500/30 flex items-center gap-2">
+                    הצהרת נגישות
+                    <i data-lucide="accessibility" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="text-center md:text-left">
+                <p>© כל הזכויות שמורות - 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    
+    <!-- Payment Modal -->
+    <div id="modal-payment" class="modal" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-md shadow-2xl relative text-right overflow-hidden border-4 border-slate-100">
+            <button onclick="closeModal('modal-payment')" class="absolute top-6 left-6 p-2 bg-slate-50 rounded-full hover:bg-slate-200 transition-colors">
+                <i data-lucide="x" class="w-6 h-6 text-slate-600"></i>
+            </button>
+            
+            <div id="method-header" class="p-10 text-white text-center">
+                <i data-lucide="check-circle" class="w-14 h-14 mx-auto mb-4"></i>
+                <h2 class="text-3xl font-black">כמעט סיימנו!</h2>
+            </div>
+            
+            <div class="p-10 pt-8">
+                <p class="text-slate-600 mb-8 text-center text-lg leading-relaxed">העבירו <span class="font-black text-slate-900 text-2xl">59 ₪</span> למספר הטלפון הבא:</p>
+                
+                <div class="bg-slate-900 text-white p-8 rounded-[2rem] text-center mb-8 border-4 border-slate-100 shadow-xl">
+                    <span class="text-4xl font-black tracking-widest" id="phoneNumberDisplay">0522-998498</span>
+                    <p class="text-xs text-indigo-300 mt-4 font-bold uppercase tracking-widest">Core פתרונות ייעוץ</p>
+                </div>
+
+                <div class="bg-amber-50 p-6 rounded-2xl border-r-8 border-amber-500 mb-8">
+                    <p class="text-sm text-amber-900 leading-relaxed font-black text-right">
+                        חובה: לאחר ההעברה, שלחו צילום מסך של אישור התשלום למספר הזה ב-WhatsApp.
+                    </p>
+                </div>
+
+                <button onclick="closeModal('modal-payment')" class="w-full bg-blue-900 text-white py-5 rounded-2xl font-black text-xl hover:bg-black transition-all shadow-lg">
+                    הבנתי, סוגר ומעביר
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Modals -->
+    <div id="modal-takanon" class="modal">
+        <div class="bg-white rounded-[2rem] p-10 max-w-2xl w-full max-h-[85vh] overflow-y-auto text-right shadow-2xl">
+            <h2 class="text-2xl font-black mb-6 border-b-4 border-blue-900 pb-4 inline-block">תקנון ותנאי שימוש</h2>
+            <div class="text-slate-600 text-sm leading-relaxed space-y-4 mt-4 text-right">
+                <p>מדובר במוצר דיגיטלי הניתן להעתקה ולכן לא ניתן לקבל החזר כספי לאחר קבלת הקבצים.</p>
+                <p>השימוש בערכה הוא אישי בלבד ואין להעבירו לצד שלישי.</p>
+            </div>
+            <button onclick="closeModal('modal-takanon')" class="mt-10 w-full bg-blue-900 text-white py-4 rounded-xl font-bold">סגור</button>
+        </div>
+    </div>
+
+    <div id="modal-privacy" class="modal">
+        <div class="bg-white rounded-[2rem] p-10 max-w-2xl w-full text-right shadow-2xl">
+            <h2 class="text-2xl font-black mb-6 border-b-4 border-blue-900 pb-4 inline-block text-right">מדיניות פרטיות</h2>
+            <div class="text-slate-600 text-sm leading-relaxed mt-4 text-right">
+                <p>המידע האישי שלכם (טלפון/מייל) משמש אך ורק לאספקת הערכה ותקשורת מולנו לצורך השירות בלבד.</p>
+            </div>
+            <button onclick="closeModal('modal-privacy')" class="mt-10 w-full bg-blue-900 text-white py-4 rounded-xl font-bold">סגור</button>
+        </div>
+    </div>
+
+    <div id="modal-accessibility" class="modal">
+        <div class="bg-white rounded-[2rem] p-10 max-w-2xl w-full text-right shadow-2xl">
+            <h2 class="text-2xl font-black mb-4 border-b-4 border-blue-900 pb-4 inline-block text-right">הצהרת נגישות</h2>
+            <div class="text-slate-600 text-sm leading-relaxed space-y-4 mt-4 text-right">
+                <p>אנו רואים חשיבות עליונה בהנגשת האתר לכלל האוכלוסייה.</p>
+                <p>האתר מותאם לניווט באמצעות מקלדת (Tab), כולל תגיות סמנטיות לקוראי מסך וניגודיות צבעים תקינה המאפשרת קריאה נוחה.</p>
+                <p>אם נתקלתם בבעיית נגישות, נשמח אם תעדכנו אותנו כדי שנוכל לתקן זאת בהקדם.</p>
+            </div>
+            <button onclick="closeModal('modal-accessibility')" class="mt-10 w-full bg-blue-900 text-white py-4 rounded-xl font-bold">סגור</button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleCheck(checkbox) {
+            const element = checkbox.closest('.checklist-item');
+            if (checkbox.checked) {
+                element.classList.add('active');
+            } else {
+                element.classList.remove('active');
+            }
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function openPayment(method) {
+            const header = document.getElementById('method-header');
+            const display = document.getElementById('phoneNumberDisplay');
+            
+            if (method === 'Bit') {
+                header.className = "p-10 text-white text-center bit-bg";
+            } else {
+                header.className = "p-10 text-white text-center paybox-bg";
+            }
+            
+            display.innerText = "0522-998498"; 
+            
+            openModal('modal-payment');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(m => m.classList.remove('open'));
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body>
+</html>
